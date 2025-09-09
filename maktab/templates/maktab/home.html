@@ -1,0 +1,13 @@
+{% extends 'maktab/layout.html' %}
+{% block body %}
+<section>
+    <h1 class="font-serif text-[20px]">Welcome to BookHaven. Your gateway to endless knowledge.</h1>
+    {% if user.is_authenticated %}
+        <a href="{% url 'addBook' user.id %}"><button class="py-2 px-3 bg-slate-700 hover:bg-slate-800 rounded-sm my-3">Add Book</button></a>
+    {% else %}
+        <p>Dear User, Kindly Log in for adding book.</p>
+    {% endif %}
+    <p>Feel Free to explore and learn from books in our library.</p>
+    <a href="{% url 'explore'%}"><button class="py-2 bg-slate-700 hover:bg-slate-800 rounded-sm my-3 px-5 ">Explore</button></a>
+</section>
+{% endblock %}

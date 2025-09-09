@@ -1,0 +1,12 @@
+{% extends 'maktab/layout.html' %}
+{% block title %}{{book.title}}{% endblock %}
+{% block body %}
+<div class = 'bg-[#516370] p-4 hover:scale-105 m-4'>
+    <p>Title : {{book.title}}</p>
+    <p>Category: {{book.category}}</p>
+    <p>Contributed by: {{book.author}}</p>
+    <p>pages: {{book.pages}}</p>
+    <a href="{{book.pdf.url}}"><button class="py-2 bg-slate-700 hover:bg-slate-800 rounded-sm my-3 px-5">View Book</button></a>
+    <p>Summary: {{book.summary| safe}}</p>
+</div>
+{% endblock %}

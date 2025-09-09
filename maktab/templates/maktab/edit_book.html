@@ -1,0 +1,9 @@
+{% extends 'maktab/layout.html' %}
+{% block title %}Edit {{book.title}}{% endblock %}
+{% block body %}
+<form action="{% url 'edit_book' book.id %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{form}}
+    <button type="submit" class="py-2 bg-slate-700 hover:bg-slate-800 rounded-sm my-3 px-3">Edit Book</button>
+</form>
+{% endblock %}

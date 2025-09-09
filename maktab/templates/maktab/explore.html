@@ -1,0 +1,79 @@
+{% extends 'maktab/layout.html' %}
+{% block title %}Explore{% endblock %}
+{% block body %}
+{% if science_books %}
+<h1 class="font-serif text-[30px] text-center justify-center p-4">Science Books</h1>
+{% for book in science_books %}
+<div class = 'bg-[#516370] p-4 hover:scale-105 m-3'>
+    <p>Title : {{book.title}}</p>
+    <p>Summary: {{book.summary|truncatechars:100}}</p>
+    <p>pages: {{book.pages}}</p>
+    <p>Category: {{book.category}}</p>
+    <p>Author: {{book.author}}</p>
+    <a href="{% url 'viewBook' book.id%}"><button class="py-2 bg-slate-700 hover:bg-slate-800 rounded-sm my-3 px-5">Full Details</button></a>
+    <a href="{{book.pdf.url}}"><button class="py-2 bg-slate-700 hover:bg-slate-800 rounded-sm my-3 px-5">View Book</button></a>
+</div>
+{% endfor %}
+{% endif %}
+
+{% if edu_books %}
+<h1 class="font-serif text-[30px] text-center justify-center p-4">Education Books</h1>
+{% for book in edu_books %}
+<div class = 'bg-[#516370] p-4 hover:scale-105 m-3'>
+    <p>Title : {{book.title}}</p>
+    <p>Summary: {{book.summary|truncatechars:100}}</p>
+    <p>pages: {{book.pages}}</p>
+    <p>Category: {{book.category}}</p>
+    <p>Author: {{book.author}}</p>
+    <a href="{% url 'viewBook' book.id%}"><button class="py-2 bg-slate-700 hover:bg-slate-800 rounded-sm my-3 px-5">Full Details</button></a>
+    <a href="{{book.pdf.url}}"><button class="py-2 bg-slate-700 hover:bg-slate-800 rounded-sm my-3 px-5">View Book</button></a>
+</div>
+{% endfor %}
+{% endif %}
+
+{% if history_books %}
+<h1 class="font-serif text-[30px] text-center justify-center p-4">History Books</h1>
+{% for book in history_books %}
+<div class = 'bg-[#516370] p-4 hover:scale-105 m-3'>
+    <p>Title : {{book.title}}</p>
+    <p>Summary: {{book.summary|truncatechars:100}}</p>
+    <p>pages: {{book.pages}}</p>
+    <p>Category: {{book.category}}</p>
+    <p>Author: {{book.author}}</p>
+    <a href="{% url 'viewBook' book.id%}"><button class="py-2 bg-slate-700 hover:bg-slate-800 rounded-sm my-3 px-5">Full Details</button></a>
+    <a href="{{book.pdf.url}}"><button class="py-2 bg-slate-700 hover:bg-slate-800 rounded-sm my-3 px-5">View Book</button></a>
+</div>
+{% endfor %}
+{% endif %}
+
+{% if fiction_books %}
+<h1 class="font-serif text-[30px] text-center justify-center p-4">Fiction Books</h1>
+{% for book in fiction_books %}
+<div class = 'bg-[#516370] p-4 hover:scale-105 m-3'>
+    <p>Title : {{book.title}}</p>
+    <p>Summary: {{book.summary|truncatechars:100}}</p>
+    <p>pages: {{book.pages}}</p>
+    <p>Category: {{book.category}}</p>
+    <p>Author: {{book.author}}</p>
+    <a href="{% url 'viewBook' book.id%}"><button class="py-2 bg-slate-700 hover:bg-slate-800 rounded-sm my-3 px-5">Full Details</button></a>
+    <a href="{{book.pdf.url}}"><button class="py-2 bg-slate-700 hover:bg-slate-800 rounded-sm my-3 px-5">View Book</button></a>
+</div>
+{% endfor %}
+{% endif %}
+
+{% if philosiphy_books %}
+<h1 class="font-serif text-[30px] text-center justify-center p-4">Philosiphy Books</h1>
+{% for book in philosiphy_books %}
+<div class = 'bg-[#516370] p-4 hover:scale-105 m-3'>
+    <p>Title : {{book.title}}</p>
+    <p>Summary: {{book.summary|truncatechars:100}}</p>
+    <p>pages: {{book.pages}}</p>
+    <p>Category: {{book.category}}</p>
+    <p>Author: {{book.author}}</p>
+    <a href="{% url 'viewBook' book.id%}"><button class="py-2 bg-slate-700 hover:bg-slate-800 rounded-sm my-3 px-5">Full Details</button></a>
+    <a href="{{book.pdf.url}}"><button class="py-2 bg-slate-700 hover:bg-slate-800 rounded-sm my-3 px-5">View Book</button></a>
+</div>
+{% endfor %}
+{% endif %}
+
+{% endblock %}

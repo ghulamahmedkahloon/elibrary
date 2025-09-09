@@ -1,0 +1,17 @@
+{% extends 'maktab/layout.html' %}
+{% load tailwind_filters %}
+{% block title %} Login {% endblock %}
+{% block body %} 
+{% if messages %}
+    {% for message in messages %}
+        <div>
+            <strong class="m-3">{{message}}</strong>
+        </div>    
+    {% endfor %}
+{% endif %}
+<form action="{% url 'login' %}" method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <button type="submit" class="py-2 px-3 bg-slate-700 hover:bg-slate-800 rounded-sm my-3">Login</button>
+</form>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'maktab/layout.html' %}
+{% block title %}Contributions{% endblock %}
+{% block body %}
+{% for book in books %}
+<div class = 'bg-[#516370] p-4 hover:scale-105 m-4'>
+    <p>Title : {{book.title}}</p>
+    <p>Summary: {{book.summary|truncatechars:100}}</p>
+    <p>pages: {{book.pages}}</p>
+    <p>Category: {{book.category}}</p>
+    <p>Author: {{book.author}}</p>
+    <a href="{{book.pdf.url}}"><button class="py-2 bg-slate-700 hover:bg-slate-800 rounded-sm my-3 px-5">View Book</button></a>
+    <a href="{% url 'delete_book' book.id%}"><button class="py-2 bg-slate-700 hover:bg-slate-800 rounded-sm my-3 px-5">Delete Book</button></a>
+    <a href="{% url 'edit_book' book.id%}"><button class="py-2 bg-slate-700 hover:bg-slate-800 rounded-sm my-3 px-5">Edit Details</button></a>
+</div>
+{% endfor %}
+{% if books.count == 0 %}
+    <p class="text-[25px]">No Contributions so far.</p>
+{% endif %}
+{% endblock %}

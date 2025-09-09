@@ -1,0 +1,13 @@
+{% extends 'maktab/layout.html' %}
+
+{% load crispy_forms_tags %}
+
+
+{% block title %}Add Book{% endblock %}
+{% block body %}
+<form action="{% url 'addBook' user.id %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{form}}
+    <button type="submit" class="py-2 bg-slate-700 hover:bg-slate-800 rounded-sm my-3 px-3">Add Book</button>
+</form>
+{% endblock %}
